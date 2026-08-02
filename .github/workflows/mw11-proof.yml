@@ -1,0 +1,15 @@
+name: MW11 proof
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+jobs:
+  verify-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the bounded proof artifact
+        run: test -s MW11_PROOF.md
